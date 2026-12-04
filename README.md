@@ -1,0 +1,80 @@
+# IsothermalPlot
+
+`IsothermalPlot` provides a Wolfram Language `Plot3D` and `ParametricPlot3D`
+front end for drawing an approximate isothermal coordinate grid on a regular
+parameterized surface.
+
+It supports the same calls used by the original local `MyFun` integration:
+
+```wl
+$Path = Prepend[$Path, "/path/to/IsothermalPlot"];
+Needs["IsothermalPlot`"];
+
+Plot3D[x + y^2, {x, -2, 2}, {y, -2, 2},
+  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
+  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
+
+Plot3D[x^2 + y^2, {x, -2, 2}, {y, -2, 2},
+  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
+  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
+
+Plot3D[Sin[x + y^2], {x, -2, 2}, {y, -2, 2},
+  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
+  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
+```
+
+`Mesh -> "isothermal"` uses the default density 18. A single integer uses one
+shared parameter-domain step, so `Mesh -> {"isothermal", 24}` needs no second
+density value. `ParametricPlot3D` is supported with the same syntax.
+
+## What is in this repository
+
+The repository contains the LibraryLink wrapper, a minimal self-contained LSCM
+implementation, the Wolfram package, and the licenses for the adapted
+implementation. It does not require a checkout of libigl and does not commit a
+prebuilt shared library.
+
+Eigen is header-only. CMake first uses a local `Eigen3` installation. If none
+is found, it downloads the pinned Eigen 3.4.0 source archive. No Eigen or libigl
+runtime `.so`/`.dll` is loaded at runtime.
+
+## Build
+
+Requirements are CMake 3.16 or newer, a C++17 compiler, and Wolfram
+Mathematica with its LibraryLink C header files.
+
+Linux, with Mathematica installed in the default location:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+```
+
+For another Mathematica installation, pass its root:
+
+```bash
+cmake -S . -B build \
+  -DWOLFRAM_INSTALLATION_DIR=/path/to/Wolfram \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+```
+
+To use a preinstalled Eigen instead of the download, pass
+`-DEigen3_DIR=/path/to/eigen3/share/eigen3/cmake`.
+
+The resulting LibraryLink module is written to
+`LibraryResources/$SystemID/`. The Wolfram package selects `.so`, `.dylib`,
+or `.dll` from `$OperatingSystem` and `$SystemID` automatically.
+
+## Algorithm and attribution
+
+The native routine solves the pinned least-squares conformal map problem used
+by libigl's `igl::lscm`. The implementation keeps the cotangent Laplacian,
+boundary vector-area matrix, and sparse constrained solve needed by this
+wrapper. The original libigl code and copyright notices are covered by the
+Mozilla Public License 2.0. Eigen is also distributed under MPL-2.0. See the
+files under `licenses/`.
+
+The wrapper exports `lscm_mma` through Wolfram LibraryLink. The Wolfram layer
+samples the surface on a regular parameter grid, computes the UV map, and
+passes UV coordinate functions to `MeshFunctions`.
