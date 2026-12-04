@@ -1,5 +1,7 @@
 # IsothermalPlot
 
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 `IsothermalPlot` provides a Wolfram Language `Plot3D` and `ParametricPlot3D`
 front end for drawing an approximate isothermal coordinate grid on a regular
 parameterized surface.
