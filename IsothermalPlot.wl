@@ -1,12 +1,10 @@
 (* ::Package:: *)
 
-IsothermalPlot`Plot3D;
-IsothermalPlot`ParametricPlot3D;
+(* Drop the old public wrappers when upgrading an already-loaded package. *)
+If[Names["IsothermalPlot`Plot3D"] =!= {}, Remove["IsothermalPlot`Plot3D"]];
+If[Names["IsothermalPlot`ParametricPlot3D"] =!= {}, Remove["IsothermalPlot`ParametricPlot3D"]];
 
 BeginPackage["IsothermalPlot`"]
-
-IsothermalPlot`Plot3D::usage = "Plot3D[f,{x,xmin,xmax},{y,ymin,ymax},Mesh -> \"isothermal\"] 绘制近似等温网格。Mesh -> {\"isothermal\", n} 设置密度，默认为 18。";
-IsothermalPlot`ParametricPlot3D::usage = "ParametricPlot3D[{x,y,z},{u,umin,umax},{v,vmin,vmax},Mesh -> \"isothermal\"] 绘制近似等温网格。Mesh -> {\"isothermal\", n} 设置密度，默认为 18。";
 
 Begin["`Private`"]
 
@@ -369,8 +367,6 @@ isothermalMeshMeshRuleList[object_isothermalMeshObject, densityValue_] :=
     }
   ];
 
-isothermalMeshSpecQ[spec_] := MatchQ[spec, "isothermal" | {"isothermal", _}];
-
 SetAttributes[isothermalPlotRules, HoldAll];
 isothermalPlotRules[spec_, function_, firstRange_, secondRange_, coordinateMode_] := Module[{density, object},
   density = If[StringQ[spec], 18, spec[[2]]];
@@ -383,34 +379,41 @@ isothermalPlotRules[spec_, function_, firstRange_, secondRange_, coordinateMode_
   isothermalMeshMeshRuleList[object, density]
 ];
 
-Options[IsothermalPlot`Plot3D] = Options[System`Plot3D];
-Options[IsothermalPlot`ParametricPlot3D] = Options[System`ParametricPlot3D];
-SyntaxInformation[IsothermalPlot`Plot3D] = SyntaxInformation[System`Plot3D];
-SyntaxInformation[IsothermalPlot`ParametricPlot3D] = SyntaxInformation[System`ParametricPlot3D];
-SetAttributes[{IsothermalPlot`Plot3D, IsothermalPlot`ParametricPlot3D}, HoldAll];
-
-IsothermalPlot`Plot3D[function_, xrange : {x_Symbol, _?NumericQ, _?NumericQ},
-  yrange : {y_Symbol, _?NumericQ, _?NumericQ}, options : OptionsPattern[IsothermalPlot`Plot3D]
-] := Module[{spec = OptionValue[IsothermalPlot`Plot3D, {options}, Mesh], meshRules},
-  If[!isothermalMeshSpecQ[spec], Return[System`Plot3D[function, xrange, yrange, options]]];
-  meshRules = isothermalPlotRules[spec, function, xrange, yrange, "Cartesian"];
-  If[meshRules === $Failed, Return[$Failed]];
-  System`Plot3D[function, xrange, yrange,
-    Evaluate[Sequence @@ Join[DeleteCases[Flatten[{options}], (Rule | RuleDelayed)[Mesh | MeshFunctions, _]], meshRules]]]
+(* Inspect the effective Mesh value without evaluating ordinary plot options. *)
+isothermalHeldMeshSpecQ[held_] := Module[{spec = held},
+  spec = Replace[spec, HoldComplete[value_Symbol] :> Replace[HoldComplete[value], OwnValues[value], {1}]];
+  MatchQ[spec, HoldComplete["isothermal" | {"isothermal", _}]]
 ];
 
-IsothermalPlot`ParametricPlot3D[function : {_, _, _}, urange : {u_Symbol, _?NumericQ, _?NumericQ},
-  vrange : {v_Symbol, _?NumericQ, _?NumericQ}, options : OptionsPattern[IsothermalPlot`ParametricPlot3D]
-] := Module[{spec = OptionValue[IsothermalPlot`ParametricPlot3D, {options}, Mesh], meshRules},
-  If[!isothermalMeshSpecQ[spec], Return[System`ParametricPlot3D[function, urange, vrange, options]]];
-  meshRules = isothermalPlotRules[spec, function, urange, vrange, "Parametric"];
-  If[meshRules === $Failed, Return[$Failed]];
-  System`ParametricPlot3D[function, urange, vrange,
-    Evaluate[Sequence @@ Join[DeleteCases[Flatten[{options}], (Rule | RuleDelayed)[Mesh | MeshFunctions, _]], meshRules]]]
-];
+SetAttributes[isothermalPlotDispatch, HoldAll];
+isothermalPlotDispatch[plot_Symbol, coordinateMode_, function_, firstRange_, secondRange_, spec_, options___] :=
+  Module[{meshSpec = spec, meshRules, remainingOptions},
+    meshRules = isothermalPlotRules[meshSpec, function, firstRange, secondRange, coordinateMode];
+    If[meshRules === $Failed, Return[$Failed]];
+    remainingOptions = DeleteCases[Flatten[{options}], (Rule | RuleDelayed)[Mesh | MeshFunctions, _]];
+    plot[function, firstRange, secondRange, Evaluate[Sequence @@ Join[remainingOptions, meshRules]]]
+  ];
 
-IsothermalPlot`Plot3D[args___] := System`Plot3D[args];
-IsothermalPlot`ParametricPlot3D[args___] := System`ParametricPlot3D[args];
+isothermalPlotInstall[plot_Symbol, coordinateMode_, functionPattern_] :=
+  Module[{attributes = Attributes[plot], nativeRules, dispatchRule},
+    (* Reading Attributes first loads the native definitions on a fresh kernel. *)
+    nativeRules = Select[DownValues[plot], FreeQ[#, isothermalPlotDispatch] &];
+    dispatchRule = HoldPattern[
+      plot[function : functionPattern, firstRange : {_Symbol, _, _}, secondRange : {_Symbol, _, _},
+        options : OptionsPattern[plot]] /;
+          isothermalHeldMeshSpecQ[OptionValue[plot, Unevaluated[{options}], Mesh, HoldComplete]]
+    ] :> isothermalPlotDispatch[plot, coordinateMode, function, firstRange, secondRange,
+      OptionValue[plot, Unevaluated[{options}], Mesh], options];
+    AbortProtect[
+      Unprotect[plot];
+      (* The native catch-all must follow the special mesh rule. *)
+      DownValues[plot] = Prepend[nativeRules, dispatchRule];
+      If[MemberQ[attributes, Protected], Protect[plot]]
+    ]
+  ];
+
+isothermalPlotInstall[System`Plot3D, "Cartesian", _];
+isothermalPlotInstall[System`ParametricPlot3D, "Parametric", {_, _, _}];
 
 End[]
 EndPackage[]

@@ -34,6 +34,10 @@ Plot3D[Sin[x + y^2], {x, -2, 2}, {y, -2, 2},
 参数域中使用统一步长，因此 `Mesh -> {"isothermal", 24}` 不需要再提供第二个
 密度值。`ParametricPlot3D` 支持相同的语法。
 
+加载包会在当前内核中为两个系统内置绘图符号添加一条规则。普通绘图使用
+Wolfram Language 原有的定义，Notebook 的符号遮蔽提示照常工作。从导出同名符号的
+旧版升级后，重启内核可刷新语法着色。已有 Notebook 可以直接使用两个绘图函数名。
+
 ## 项目内容
 
 仓库包含 LibraryLink 封装、运行 LSCM 所需的精简自包含实现、Wolfram 包以及

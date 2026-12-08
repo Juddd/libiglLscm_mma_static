@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-`IsothermalPlot` provides a Wolfram Language `Plot3D` and `ParametricPlot3D`
-front end for drawing an approximate isothermal coordinate grid on a regular
-parameterized surface.
+`IsothermalPlot` extends Wolfram Language's built-in `Plot3D` and
+`ParametricPlot3D` with an approximate isothermal coordinate grid for regular
+parameterized surfaces.
 
 It supports the same calls used by the original local `MyFun` integration:
 
@@ -28,6 +28,12 @@ Plot3D[Sin[x + y^2], {x, -2, 2}, {y, -2, 2},
 `Mesh -> "isothermal"` uses the default density 18. A single integer uses one
 shared parameter-domain step, so `Mesh -> {"isothermal", 24}` needs no second
 density value. `ParametricPlot3D` is supported with the same syntax.
+
+Loading the package adds a rule to the two built-in symbols in the current
+kernel. Ordinary plots use the original Wolfram Language definitions, and
+Notebook symbol-shadowing warnings remain active. After updating from a version
+that exported its own plot symbols, restart the kernel to refresh syntax
+coloring. Use the bare plot names in existing notebooks.
 
 ## What is in this repository
 
