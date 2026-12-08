@@ -272,7 +272,7 @@ Options[isothermalMeshParametric] = Options[IsothermalMesh];
 SetAttributes[isothermalMeshParametric, HoldAll];
 
 isothermalMeshParametric[
-  parametric : {_, _, _},
+  parametric_,
   {u_Symbol, umin_?NumericQ, umax_?NumericQ},
   {v_Symbol, vmin_?NumericQ, vmax_?NumericQ},
   OptionsPattern[]
@@ -413,7 +413,7 @@ isothermalPlotInstall[plot_Symbol, coordinateMode_, functionPattern_] :=
   ];
 
 isothermalPlotInstall[System`Plot3D, "Cartesian", _];
-isothermalPlotInstall[System`ParametricPlot3D, "Parametric", {_, _, _}];
+isothermalPlotInstall[System`ParametricPlot3D, "Parametric", _];
 
 End[]
 EndPackage[]

@@ -32,7 +32,8 @@ Plot3D[Sin[x + y^2], {x, -2, 2}, {y, -2, 2},
 
 `Mesh -> "isothermal"` 使用默认密度 18。指定一个整数时，程序在计算得到的
 参数域中使用统一步长，因此 `Mesh -> {"isothermal", 24}` 不需要再提供第二个
-密度值。`ParametricPlot3D` 支持相同的语法。
+密度值。`ParametricPlot3D` 支持相同的语法。曲面表达式既可以直接写成坐标三元组，
+也可以调用返回三个坐标的自定义函数，例如 `inverseStere[u, v]`。
 
 加载包会在当前内核中为两个系统内置绘图符号添加一条规则。普通绘图使用
 Wolfram Language 原有的定义，Notebook 的符号遮蔽提示照常工作。从导出同名符号的

@@ -41,3 +41,16 @@ assert[meshLineCount[parametricDense] > meshLineCount[parametricDefault] > 0,
   "ParametricPlot3D increases the mesh density while localizing its iterators"];
 
 Print["PASS"];
+
+Clear[inverseStere, u, v, r];
+inverseStere[u_, v_] := Module[{radiusSquared = u^2 + v^2},
+  {2 u/(1 + radiusSquared), 2 v/(1 + radiusSquared), (radiusSquared - 1)/(1 + radiusSquared)}
+];
+r = 2;
+stereographic = Check[
+  ParametricPlot3D[inverseStere[u, v], {u, -r, r}, {v, -r, r}, PlotPoints -> 100,
+    Mesh -> {"isothermal", 24}],
+  $Failed
+];
+assert[Head[stereographic] === Graphics3D && meshLineCount[stereographic] > 0,
+  "function-valued parametric surfaces support isothermal mesh"];

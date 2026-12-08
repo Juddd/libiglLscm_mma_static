@@ -27,7 +27,9 @@ Plot3D[Sin[x + y^2], {x, -2, 2}, {y, -2, 2},
 
 `Mesh -> "isothermal"` uses the default density 18. A single integer uses one
 shared parameter-domain step, so `Mesh -> {"isothermal", 24}` needs no second
-density value. `ParametricPlot3D` is supported with the same syntax.
+density value. `ParametricPlot3D` is supported with the same syntax. Its surface
+expression can be either a coordinate triple or a user-defined function that
+returns three coordinates, such as `inverseStere[u, v]`.
 
 Loading the package adds a rule to the two built-in symbols in the current
 kernel. Ordinary plots use the original Wolfram Language definitions, and
