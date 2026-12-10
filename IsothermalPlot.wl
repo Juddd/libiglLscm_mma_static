@@ -149,6 +149,35 @@ isothermalMeshBuildFaces[{nx_Integer, ny_Integer}] :=
     ]
   ];
 
+isothermalMeshSolverData[vertices_, {nx_Integer, ny_Integer}] := Module[
+  {indexMap = Range[nx ny], scale, tolerance, lines, uniqueIndices, compactMap,
+   faces, compactFaces, validFaces},
+  scale = Max[1., Max[Norm /@ vertices]];
+  tolerance = 100 $MachineEpsilon scale;
+  lines = Join[
+    Table[(i - 1) ny + Range[ny], {i, nx}],
+    Table[Range[j, nx ny, ny], {j, ny}]
+  ];
+  Do[
+    If[Max[Norm /@ ((# - First[vertices[[line]]]) & /@ vertices[[line]])] <= tolerance,
+      indexMap[[line]] = First[line]
+    ],
+    {line, lines}
+  ];
+  uniqueIndices = DeleteDuplicates[indexMap];
+  compactMap = AssociationThread[uniqueIndices, Range[Length[uniqueIndices]]];
+  indexMap = Lookup[compactMap, indexMap];
+  faces = isothermalMeshBuildFaces[{nx, ny}];
+  compactFaces = indexMap[[#]] & /@ faces;
+  validFaces = Select[compactFaces, DuplicateFreeQ];
+  <|
+    "Vertices" -> vertices[[uniqueIndices]],
+    "Faces" -> validFaces,
+    "IndexMap" -> indexMap,
+    "PinIndices" -> indexMap[[{1, nx ny}]]
+  |>
+];
+
 isothermalMeshSignedAreas[uv_, faces_] :=
   Module[{faceUV = (uv[[#]] & /@ faces)},
     (faceUV[[All, 2, 1]] - faceUV[[All, 1, 1]]) (faceUV[[All, 3, 2]] - faceUV[[All, 1, 2]]) -
@@ -162,23 +191,27 @@ isothermalMeshObjectFromVertices[
   interpolationOrder_,
   coordinateMode_
 ] := Module[
-  {faces, uv, signedAreas, xiGrid, etaGrid, xi, eta, xiLevels, etaLevels, assoc},
-  faces = isothermalMeshBuildFaces[sampleCount];
-  uv = CPLSCM[vertices, faces, {1, Length[vertices]}, {{0., 0.}, {1., 1.}}];
-  If[uv === $Failed || !MatrixQ[uv, isothermalMeshFiniteRealQ],
+  {solverData, faces, solverUV, uv, signedAreas, nonzeroAreas, xiGrid, etaGrid, xi, eta,
+   xiLevels, etaLevels, assoc},
+  solverData = isothermalMeshSolverData[vertices, sampleCount];
+  faces = solverData["Faces"];
+  solverUV = CPLSCM[solverData["Vertices"], faces, solverData["PinIndices"], {{0., 0.}, {1., 1.}}];
+  If[solverUV === $Failed || !MatrixQ[solverUV, isothermalMeshFiniteRealQ],
     Message[IsothermalMesh::uv];
     Return[$Failed]
   ];
-  signedAreas = isothermalMeshSignedAreas[uv, faces];
+  signedAreas = isothermalMeshSignedAreas[solverUV, faces];
+  nonzeroAreas = Select[signedAreas, Abs[#] > 100 $MachineEpsilon &];
   Which[
-    Min[signedAreas] > 0.,
+    nonzeroAreas =!= {} && Min[nonzeroAreas] > 0.,
       Null,
-    Max[signedAreas] < 0.,
-      uv[[All, 1]] = -uv[[All, 1]],
+    nonzeroAreas =!= {} && Max[nonzeroAreas] < 0.,
+      solverUV[[All, 1]] = -solverUV[[All, 1]],
     True,
       Message[IsothermalMesh::uv];
       Return[$Failed]
   ];
+  uv = solverUV[[solverData["IndexMap"]]];
   xiGrid = Partition[uv[[All, 1]], sampleCount[[2]]];
   etaGrid = Partition[uv[[All, 2]], sampleCount[[2]]];
   xi = ListInterpolation[xiGrid, domain, InterpolationOrder -> interpolationOrder];

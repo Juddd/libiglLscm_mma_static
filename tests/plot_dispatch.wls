@@ -54,3 +54,19 @@ stereographic = Check[
 ];
 assert[Head[stereographic] === Graphics3D && meshLineCount[stereographic] > 0,
   "function-valued parametric surfaces support isothermal mesh"];
+
+spherical = Check[
+  ParametricPlot3D[{Sin[v] Cos[u], Sin[v] Sin[u], Cos[v]}, {u, 0, 2 Pi}, {v, 0, Pi},
+    Mesh -> {"isothermal", 24}],
+  $Failed
+];
+assert[Head[spherical] === Graphics3D && meshLineCount[spherical] > 0,
+  "isothermal mesh handles the collapsed boundary rows at the spherical poles"];
+
+reversedSpherical = Check[
+  ParametricPlot3D[{Sin[u] Cos[v], Sin[u] Sin[v], Cos[u]}, {u, 0, Pi}, {v, 0, 2 Pi},
+    Mesh -> {"isothermal", 24}],
+  $Failed
+];
+assert[Head[reversedSpherical] === Graphics3D && meshLineCount[reversedSpherical] > 0,
+  "isothermal mesh handles collapsed rows in either parameter direction"];
