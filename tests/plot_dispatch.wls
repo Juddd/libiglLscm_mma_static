@@ -132,4 +132,12 @@ Do[
   {transform, {{10.^-16, {0, 0, 0}}, {1, {0, 0, 1.*^15}}}}
 ];
 
+ringPlot = Check[
+  ParametricPlot3D[{rho Cos[theta], rho Sin[theta], 0},
+    {theta, 0, 2 Pi}, {rho, 1, 2}, Mesh -> {"isothermal", 24}],
+  $Failed
+];
+assert[Head[ringPlot] === Graphics3D,
+  "the periodic LSCM solver renders a planar annulus"];
+
 Print["PASS"];

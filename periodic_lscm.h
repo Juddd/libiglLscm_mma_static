@@ -4,6 +4,8 @@
 #include <Eigen/Sparse>
 #include <Eigen/SparseCholesky>
 
+#include <algorithm>
+#include <cmath>
 #include <vector>
 
 namespace {
@@ -31,6 +33,22 @@ bool solve_periodic_lscm(Eigen::SparseMatrix<double> const& hessian,
   Sparse reduction(2 * vertex_count, free_count);
   reduction.setFromTriplets(entries.begin(), entries.end());
   Sparse reduced_hessian = reduction.transpose() * hessian * reduction;
+  // Periodic charts can be poorly scaled on a thin annulus.  Round-off may
+  // turn an otherwise positive semidefinite reduced Hessian into a matrix
+  // that LLT rejects.  A scale-aware diagonal regularization only fixes the
+  // numerical gauge and is negligible relative to the LSCM energy.
+  double diagonal_scale = 0.0;
+  for (int column = 0; column < reduced_hessian.outerSize(); ++column) {
+    for (Sparse::InnerIterator it(reduced_hessian, column); it; ++it) {
+      if (it.row() == it.col()) {
+        diagonal_scale = std::max(diagonal_scale, std::abs(it.value()));
+      }
+    }
+  }
+  if (!(diagonal_scale > 0.0) || !std::isfinite(diagonal_scale)) {
+    return false;
+  }
+  reduced_hessian.diagonal().array() += diagonal_scale * 1.0e-12;
   Eigen::SimplicialLLT<Sparse> factorization(reduced_hessian);
   if (factorization.info() != Eigen::Success) {
     return false;
