@@ -12,18 +12,21 @@ It supports the same calls used by the original local `MyFun` integration:
 $Path = Prepend[$Path, "/path/to/IsothermalPlot"];
 Needs["IsothermalPlot`"];
 
-Plot3D[x + y^2, {x, -2, 2}, {y, -2, 2},
-  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
-  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
+ParametricPlot3D[#, {u, 0, 2 Pi}, {v, 0, Pi},
+   Mesh -> {"isothermal", 24}, PlotPoints -> 100, MeshStyle -> Thick] & /@
+  {{Sin[v] Cos[u], Sin[v] Sin[u], Cos[v]},
+   {3 Sin[v] Cos[u], 2 Sin[v] Sin[u], Cos[v]}}
 
-Plot3D[x^2 + y^2, {x, -2, 2}, {y, -2, 2},
-  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
-  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
-
-Plot3D[Sin[x + y^2], {x, -2, 2}, {y, -2, 2},
-  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
-  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
+Plot3D[#, {x, -2, 2}, {y, -2, 2}, Mesh -> {"isothermal", 24},
+   BoxRatios -> Automatic, Boxed -> False, AxesOrigin -> {0, 0, 0},
+   PlotPoints -> 100, MeshStyle -> Thick] & /@
+  {Sin[x + y^2], x + y^2, x^2 + y^2}
 ```
+
+The resulting sphere, triaxial ellipsoid, and three graph surfaces are shown
+below.
+
+![Isothermal mesh examples](examples/isothermal-showcase.png)
 
 `Mesh -> "isothermal"` uses the default density 18. A single integer uses one
 shared parameter-domain step, so `Mesh -> {"isothermal", 24}` needs no second

@@ -14,21 +14,23 @@ $Path = Prepend[$Path, "/path/to/IsothermalPlot"];
 Needs["IsothermalPlot`"];
 ```
 
-然后可以直接绘制以下三个曲面：
+然后可以直接绘制球面、三轴椭球面以及三个图形曲面：
 
 ```wl
-Plot3D[x + y^2, {x, -2, 2}, {y, -2, 2},
-  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
-  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
+ParametricPlot3D[#, {u, 0, 2 Pi}, {v, 0, Pi},
+   Mesh -> {"isothermal", 24}, PlotPoints -> 100, MeshStyle -> Thick] & /@
+  {{Sin[v] Cos[u], Sin[v] Sin[u], Cos[v]},
+   {3 Sin[v] Cos[u], 2 Sin[v] Sin[u], Cos[v]}}
 
-Plot3D[x^2 + y^2, {x, -2, 2}, {y, -2, 2},
-  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
-  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
-
-Plot3D[Sin[x + y^2], {x, -2, 2}, {y, -2, 2},
-  Mesh -> {"isothermal", 24}, BoxRatios -> Automatic,
-  Boxed -> False, AxesOrigin -> {0, 0, 0}, PlotPoints -> 100]
+Plot3D[#, {x, -2, 2}, {y, -2, 2}, Mesh -> {"isothermal", 24},
+   BoxRatios -> Automatic, Boxed -> False, AxesOrigin -> {0, 0, 0},
+   PlotPoints -> 100, MeshStyle -> Thick] & /@
+  {Sin[x + y^2], x + y^2, x^2 + y^2}
 ```
+
+下面是球面、三轴椭球面以及三个图形曲面的实际效果。
+
+![等温网格示例](examples/isothermal-showcase.png)
 
 `Mesh -> "isothermal"` 使用默认密度 18。指定一个整数时，程序在计算得到的
 参数域中使用统一步长，因此 `Mesh -> {"isothermal", 24}` 不需要再提供第二个
