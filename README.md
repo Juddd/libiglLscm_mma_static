@@ -31,6 +31,12 @@ density value. `ParametricPlot3D` is supported with the same syntax. Its surface
 expression can be either a coordinate triple or a user-defined function that
 returns three coordinates, such as `inverseStere[u, v]`.
 
+For a single periodic parameter, the package recognizes matching samples on
+opposite edges and aligns the grid across the seam. A parameter boundary
+that collapses to a point is drawn without mesh in the last sampling strip.
+Two periodic parameters, as in a full torus, require a doubly periodic map
+and currently produce a diagnostic.
+
 Loading the package adds a rule to the two built-in symbols in the current
 kernel. Ordinary plots use the original Wolfram Language definitions, and
 Notebook symbol-shadowing warnings remain active. After updating from a version

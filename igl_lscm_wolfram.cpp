@@ -7,6 +7,7 @@
  */
 
 #include "WolframLibrary.h"
+#include "periodic_lscm.h"
 
 #include <Eigen/Dense>
 #include <Eigen/Sparse>
@@ -245,18 +246,9 @@ SparseMatrix sparse_submatrix(
   return result;
 }
 
-bool solve_lscm(
-    Eigen::MatrixXd const& vertices,
-    Eigen::MatrixXi const& faces,
-    Eigen::VectorXi const& pins,
-    Eigen::MatrixXd const& pin_uv,
-    Eigen::MatrixXd* uv) {
-  if (vertices.rows() > std::numeric_limits<int>::max() / 2 ||
-      pins.size() < 2 || pin_uv.rows() != pins.size() ||
-      pin_uv.cols() != 2) {
-    return false;
-  }
-
+bool build_lscm_hessian(Eigen::MatrixXd const& vertices,
+                        Eigen::MatrixXi const& faces,
+                        SparseMatrix* hessian) {
   SparseMatrix laplacian;
   if (!add_triangle_cotangents(vertices, faces, &laplacian)) {
     return false;
@@ -278,8 +270,28 @@ bool solve_lscm(
     return false;
   }
 
-  SparseMatrix q(2 * vertex_count, 2 * vertex_count);
-  q.setFromTriplets(q_terms.begin(), q_terms.end());
+  hessian->resize(2 * vertex_count, 2 * vertex_count);
+  hessian->setFromTriplets(q_terms.begin(), q_terms.end());
+  return true;
+}
+
+bool solve_lscm(
+    Eigen::MatrixXd const& vertices,
+    Eigen::MatrixXi const& faces,
+    Eigen::VectorXi const& pins,
+    Eigen::MatrixXd const& pin_uv,
+    Eigen::MatrixXd* uv) {
+  if (vertices.rows() > std::numeric_limits<int>::max() / 2 ||
+      pins.size() < 2 || pin_uv.rows() != pins.size() ||
+      pin_uv.cols() != 2) {
+    return false;
+  }
+
+  const int vertex_count = static_cast<int>(vertices.rows());
+  SparseMatrix q;
+  if (!build_lscm_hessian(vertices, faces, &q)) {
+    return false;
+  }
 
   Eigen::VectorXi known(2 * pins.size());
   Eigen::VectorXd values(2 * pins.size());
@@ -421,6 +433,54 @@ DLLEXPORT int lscm_mma(WolframLibraryData libData,
     }
     MArgument_setMTensor(result, output);
     return LIBRARY_NO_ERROR;
+  } catch (std::bad_alloc const&) {
+    return LIBRARY_MEMORY_ERROR;
+  } catch (...) {
+    return LIBRARY_FUNCTION_ERROR;
+  }
+}
+
+
+DLLEXPORT int lscm_periodic_mma(WolframLibraryData libData,
+                                mint argument_count,
+                                MArgument* arguments,
+                                MArgument result) {
+  if (argument_count != 3) {
+    return LIBRARY_FUNCTION_ERROR;
+  }
+  try {
+    Eigen::MatrixXd vertices;
+    int error = read_real_matrix(
+        libData, MArgument_getMTensor(arguments[0]), 8, 3, &vertices);
+    if (error != LIBRARY_NO_ERROR) {
+      return error;
+    }
+    const mint row_size = MArgument_getInteger(arguments[2]);
+    if (row_size < 2 || row_size > vertices.rows() / 4 ||
+        vertices.rows() % row_size != 0 ||
+        vertices.rows() > std::numeric_limits<int>::max() / 2) {
+      return LIBRARY_DIMENSION_ERROR;
+    }
+    Eigen::MatrixXi faces;
+    error = read_faces(libData, MArgument_getMTensor(arguments[1]),
+                       static_cast<mint>(vertices.rows()), &faces);
+    if (error != LIBRARY_NO_ERROR) {
+      return error;
+    }
+    Eigen::SparseMatrix<double> hessian;
+    if (!build_lscm_hessian(vertices, faces, &hessian)) {
+      return LIBRARY_NUMERICAL_ERROR;
+    }
+    Eigen::MatrixXd uv;
+    if (!solve_periodic_lscm(hessian, static_cast<int>(row_size), &uv)) {
+      return LIBRARY_NUMERICAL_ERROR;
+    }
+    MTensor output = nullptr;
+    error = write_uv_tensor(libData, uv, &output);
+    if (error == LIBRARY_NO_ERROR) {
+      MArgument_setMTensor(result, output);
+    }
+    return error;
   } catch (std::bad_alloc const&) {
     return LIBRARY_MEMORY_ERROR;
   } catch (...) {

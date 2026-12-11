@@ -88,14 +88,18 @@ Options[IsothermalMesh] = {
 };
 SetAttributes[IsothermalMesh, HoldAll];
 
-IsothermalMesh::arg = "\\:7528\\:6cd5\\:4e3a IsothermalMesh[height,{x,xmin,xmax},{y,ymin,ymax},opts]\\:3002";
-IsothermalMesh::domain = "\\:53c2\\:6570\\:57df\\:5fc5\\:987b\\:662f\\:4e24\\:4e2a\\:6709\\:9650\\:5b9e\\:6570\\:7684\\:9012\\:589e\\:533a\\:95f4\\:ff0c\\:4e14\\:4e0a\\:4e0b\\:754c\\:4e0d\\:80fd\\:76f8\\:7b49\\:3002";
-IsothermalMesh::sample = "\\:ff02SampleCount\\:ff02 \\:5fc5\\:987b\\:662f\\:81f3\\:5c11\\:4e3a 3 \\:7684\\:6b63\\:6574\\:6570\\:ff0c\\:6216\\:8005\\:662f\\:4e24\\:4e2a\\:8fd9\\:6837\\:7684\\:6574\\:6570\\:5217\\:8868\\:3002";
-IsothermalMesh::density = "\\:ff02Density\\:ff02 \\:5fc5\\:987b\\:662f\\:6b63\\:6574\\:6570\\:ff0c\\:6216\\:8005\\:662f\\:4e24\\:4e2a\\:6b63\\:6574\\:6570\\:3002";
-IsothermalMesh::order = "\\:ff02InterpolationOrder\\:ff02 \\:5fc5\\:987b\\:662f\\:6b63\\:6574\\:6570\\:ff0c\\:4e14\\:4e0d\\:80fd\\:8d85\\:8fc7\\:91c7\\:6837\\:7f51\\:683c\\:7684\\:6700\\:5c0f\\:8fb9\\:957f\\:3002";
-IsothermalMesh::height = "height \\:5728\\:91c7\\:6837\\:53c2\\:6570\\:57df\\:4e0a\\:5fc5\\:987b\\:8fd4\\:56de\\:6709\\:9650\\:5b9e\\:6570\\:ff0c\\:4e0d\\:80fd\\:5305\\:542b\\:590d\\:6570\\:3001\\:65e0\\:7a77\\:6216\\:672a\\:5b9a\\:4e49\\:503c\\:3002";
-IsothermalMesh::parametric = "ParametricPlot3D \\:7684\\:6bcf\\:4e2a\\:91c7\\:6837\\:503c\\:5fc5\\:987b\\:662f\\:7531 {u,v} \\:786e\\:5b9a\\:7684\\:6709\\:9650\\:5b9e\\:4e09\\:7ef4\\:5750\\:6807\\:3002";
-IsothermalMesh::uv = "libigl LSCM \\:6ca1\\:6709\\:8fd4\\:56de\\:6709\\:6548\\:7684\\:65e0\\:7ffb\\:6298 UV \\:53c2\\:6570\\:5316\\:ff0c\\:8bf7\\:68c0\\:67e5\\:7f51\\:683c\\:62d3\\:6251\\:3001\\:91c7\\:6837\\:6570\\:6216\\:9000\\:5316\\:4e09\\:89d2\\:5f62\\:3002";
+IsothermalMesh::arg = "\:7528\:6cd5\:4e3a IsothermalMesh[height,{x,xmin,xmax},{y,ymin,ymax},opts]\:3002";
+IsothermalMesh::domain = "\:53c2\:6570\:57df\:5fc5\:987b\:662f\:4e24\:4e2a\:6709\:9650\:5b9e\:6570\:7684\:9012\:589e\:533a\:95f4\:ff0c\:4e14\:4e0a\:4e0b\:754c\:4e0d\:80fd\:76f8\:7b49\:3002";
+IsothermalMesh::sample = "\:ff02SampleCount\:ff02 \:5fc5\:987b\:662f\:81f3\:5c11\:4e3a 3 \:7684\:6b63\:6574\:6570\:ff0c\:6216\:8005\:662f\:4e24\:4e2a\:8fd9\:6837\:7684\:6574\:6570\:5217\:8868\:3002";
+IsothermalMesh::density = "\:ff02Density\:ff02 \:5fc5\:987b\:662f\:6b63\:6574\:6570\:ff0c\:6216\:8005\:662f\:4e24\:4e2a\:6b63\:6574\:6570\:3002";
+IsothermalMesh::order = "\:ff02InterpolationOrder\:ff02 \:5fc5\:987b\:662f\:6b63\:6574\:6570\:ff0c\:4e14\:4e0d\:80fd\:8d85\:8fc7\:91c7\:6837\:7f51\:683c\:7684\:6700\:5c0f\:8fb9\:957f\:3002";
+IsothermalMesh::height = "height \:5728\:91c7\:6837\:53c2\:6570\:57df\:4e0a\:5fc5\:987b\:8fd4\:56de\:6709\:9650\:5b9e\:6570\:ff0c\:4e0d\:80fd\:5305\:542b\:590d\:6570\:3001\:65e0\:7a77\:6216\:672a\:5b9a\:4e49\:503c\:3002";
+IsothermalMesh::parametric = "ParametricPlot3D \:7684\:6bcf\:4e2a\:91c7\:6837\:503c\:5fc5\:987b\:662f\:7531 {u,v} \:786e\:5b9a\:7684\:6709\:9650\:5b9e\:4e09\:7ef4\:5750\:6807\:3002";
+IsothermalMesh::uv = "libigl LSCM \:6ca1\:6709\:8fd4\:56de\:6709\:6548\:7684\:65e0\:7ffb\:6298 UV \:53c2\:6570\:5316\:ff0c\:8bf7\:68c0\:67e5\:7f51\:683c\:62d3\:6251\:3001\:91c7\:6837\:6570\:6216\:9000\:5316\:4e09\:89d2\:5f62\:3002";
+
+IsothermalMesh::topology = "检测到两个独立的周期方向。当前等温网格只支持一个周期方向。";
+IsothermalMesh::periodicLibrary = "无法加载周期等温网格求解器，请重新构建 LSCM 的 LibraryLink 库并重启内核。";
+IsothermalMesh::regular = "参数域的正则采样点不足，无法建立等温坐标。";
 
 isothermalMeshFiniteRealQ[value_] :=
   TrueQ[
@@ -149,10 +153,122 @@ isothermalMeshBuildFaces[{nx_Integer, ny_Integer}] :=
     ]
   ];
 
+(* Rigid translations and uniform scaling preserve the conformal metric.
+   Normalize the sampled geometry before testing tolerances or solving. *)
+isothermalMeshNormalizeVertices[vertices_] := Module[{centered, scale},
+  centered = Transpose[(# - First[#] &) /@ Transpose[vertices]];
+  scale = Max[Abs[centered]];
+  If[scale > 0., centered/scale, centered]
+];
+
+(* Opposite edges represent one seam when their samples agree pointwise. *)
+isothermalMeshPeriodicAxis[vertexGrid_] := Module[{tolerance, axes},
+  tolerance = 100 $MachineEpsilon Max[Abs[vertexGrid]];
+  axes = {
+    Max[Abs[First[vertexGrid] - Last[vertexGrid]]] <= tolerance,
+    Max[Abs[vertexGrid[[All, 1]] - vertexGrid[[All, -1]]]] <= tolerance
+  };
+  Switch[axes, {True, False}, 1, {False, True}, 2, {True, True}, $Failed, _, None]
+];
+
+isothermalMeshPeriodicGrid[vertexGrid_, axis_, domain_] := Module[
+  {grid, bounds, counts, tolerance, collapsedQ, first, last},
+  grid = If[axis === 1, vertexGrid, Transpose[vertexGrid, {2, 1, 3}]];
+  bounds = If[axis === 1, domain, Reverse[domain]];
+  counts = Take[Dimensions[grid], 2];
+  tolerance = 100 $MachineEpsilon Max[Abs[grid]];
+  collapsedQ[edge_] := Max[Abs[(# - First[edge] &) /@ edge]] <= tolerance;
+  first = 1 + Boole[collapsedQ[grid[[All, 1]]]];
+  last = counts[[2]] - Boole[collapsedQ[grid[[All, -1]]]];
+  If[counts[[1]] < 4 || last <= first, Return[$Failed]];
+  bounds[[2]] = (bounds[[2, 1]] + (# - 1) (bounds[[2, 2]] - bounds[[2, 1]])/(counts[[2]] - 1) &) /@
+    {first, last};
+  {grid[[All, first ;; last]], bounds}
+];
+
+isothermalMeshPeriodicLSCM[vertices_, faces_, rowSize_] := Module[{key = "PeriodicLSCM", solver},
+  solver = Lookup[CPLSCMFunctionCache, key, $Failed];
+  If[Head[solver] =!= LibraryFunction,
+    solver = Quiet@Check[LibraryFunctionLoad[solverPath, "lscm_periodic_mma",
+      {{Real, 2, "Constant"}, {Integer, 2, "Constant"}, Integer}, {Real, 2}], $Failed];
+    If[Head[solver] =!= LibraryFunction, Message[IsothermalMesh::periodicLibrary]; Return[$Failed]];
+    CPLSCMFunctionCache[key] = solver;
+  ];
+  Quiet@Check[solver[vertices, faces, rowSize], $Failed]
+];
+
+(* Extend the tensor grid across both ends so the interpolation stencil
+   also wraps across the seam. *)
+isothermalMeshPeriodicInterpolations[grid_, bounds_, order_] := Module[
+  {samples = Most[grid], step, padding, extended, count, actualOrder},
+  count = Length[samples];
+  step = (bounds[[1, 2]] - bounds[[1, 1]])/count;
+  padding = Min[order, count - 1];
+  extended = Join[Take[samples, -padding], grid, Take[Rest[samples], padding]];
+  actualOrder = Min[order, Length[First[grid]] - 1];
+  Table[ListInterpolation[extended[[All, All, k]],
+    {bounds[[1]] + {-padding, padding} step, bounds[[2]]},
+    InterpolationOrder -> actualOrder], {k, Length[grid[[1, 1]]]}]
+];
+
+isothermalMeshPeriodicUVInterpolations[grid_, bounds_, order_] := Module[
+  {coordinates = grid, xi, etaCorrection, start, span},
+  {start, span} = {bounds[[1, 1]], Last[bounds[[1]]] - First[bounds[[1]]]};
+  coordinates[[All, All, 2]] -=
+    Outer[Times, Subdivide[0., 1., Length[grid] - 1], ConstantArray[1., Length[First[grid]]]];
+  coordinates[[-1]] = First[coordinates];
+  {xi, etaCorrection} = isothermalMeshPeriodicInterpolations[coordinates, bounds, order];
+  {xi, With[{correction = etaCorrection, origin = start, width = span},
+    Function[{uu, vv}, correction[uu, vv] + (uu - origin)/width]]}
+];
+
+isothermalMeshPeriodicObject[vertexGrid_, axis_, domain_, order_] := Module[
+  {data, grid, bounds, counts, faces, uv, areas, uvGrid, chart},
+  data = isothermalMeshPeriodicGrid[vertexGrid, axis, domain];
+  If[data === $Failed, Message[IsothermalMesh::regular]; Return[$Failed]];
+  {grid, bounds} = data;
+  counts = Take[Dimensions[grid], 2];
+  faces = isothermalMeshBuildFaces[counts];
+  uv = isothermalMeshPeriodicLSCM[Developer`ToPackedArray[Flatten[grid, 1]], faces, counts[[2]]];
+  If[!MatrixQ[uv, isothermalMeshFiniteRealQ], Message[IsothermalMesh::uv]; Return[$Failed]];
+  areas = isothermalMeshSignedAreas[uv, faces];
+  If[Min[areas] <= 0., Message[IsothermalMesh::uv]; Return[$Failed]];
+  uvGrid = ArrayReshape[uv, Append[counts, 2]];
+  chart = isothermalMeshPeriodicUVInterpolations[uvGrid, N[bounds], order];
+  isothermalMeshPeriodicChart[uv, chart, bounds, axis, domain]
+];
+
+isothermalMeshPeriodicChart[uv_, functions_, {angularBounds_, transverseBounds_}, axis_, domain_] :=
+  Module[{chartFunctions},
+    chartFunctions = Map[Function[coord, With[{f = coord, first = axis, last = 3 - axis,
+        lon = N[angularBounds], lat = N[transverseBounds]},
+      Function[{uu, vv}, With[{args = {uu, vv}},
+        If[lat[[1]] <= args[[last]] <= lat[[2]],
+          f[Clip[args[[first]], lon], Clip[args[[last]], lat]], Indeterminate]]]]], functions];
+    isothermalMeshObject[<|"UV" -> uv, "Xi" -> First[chartFunctions], "Eta" -> Last[chartFunctions],
+      "XiLevels" -> isothermalMeshLevels[uv[[All, 1]], 18],
+      "EtaLevels" -> isothermalMeshPeriodicLevels[uv, {18, 18}][[2]],
+      "Density" -> {18, 18}, "Domain" -> domain, "CoordinateMode" -> "Parametric",
+      "MeshPeriod" -> 1.|>]
+  ];
+
+isothermalMeshPeriodicLevels[uv_, density_] := Module[{ranges, spans, step, divisions, count, transverse, angular},
+  ranges = MinMax /@ Transpose[uv];
+  spans = Flatten[Differences /@ ranges];
+  divisions = If[IntegerQ[density], Max[1, Round[(density + 1)/Max[Max[spans], 1.]]], density[[2]]];
+  step = 1./divisions;
+  count = Max[1, Ceiling[First[spans]/step] - 1];
+  transverse = If[IntegerQ[density],
+    Mean[ranges[[1]]] + step (Range[count] - (count + 1)/2),
+    isothermalMeshLevels[uv[[All, 1]], density[[1]]]];
+  angular = step (Range[Ceiling[ranges[[2, 1]]/step - 1/2], Floor[ranges[[2, 2]]/step - 1/2]] + 1/2);
+  {transverse, angular}
+];
+
 isothermalMeshSolverData[vertices_, {nx_Integer, ny_Integer}] := Module[
   {indexMap = Range[nx ny], scale, tolerance, lines, uniqueIndices, compactMap,
    faces, compactFaces, validFaces},
-  scale = Max[1., Max[Norm /@ vertices]];
+  scale = Max[Abs[vertices]];
   tolerance = 100 $MachineEpsilon scale;
   lines = Join[
     Table[(i - 1) ny + Range[ny], {i, nx}],
@@ -185,27 +301,36 @@ isothermalMeshSignedAreas[uv_, faces_] :=
   ];
 
 isothermalMeshObjectFromVertices[
-  vertices_,
+  sampledVertices_,
   sampleCount_,
   domain_,
   interpolationOrder_,
   coordinateMode_
 ] := Module[
-  {solverData, faces, solverUV, uv, signedAreas, nonzeroAreas, xiGrid, etaGrid, xi, eta,
-   xiLevels, etaLevels, assoc},
+  {vertices = isothermalMeshNormalizeVertices[sampledVertices],
+   solverData, faces, solverUV, uv, signedAreas, xiGrid, etaGrid, xi, eta,
+   xiLevels, etaLevels, assoc, vertexGrid, periodicAxis},
+  If[coordinateMode === "Parametric",
+    vertexGrid = ArrayReshape[vertices, Append[sampleCount, 3]];
+    periodicAxis = isothermalMeshPeriodicAxis[vertexGrid];
+    If[periodicAxis === $Failed, Message[IsothermalMesh::topology]; Return[$Failed]];
+    If[IntegerQ[periodicAxis],
+      Return[isothermalMeshPeriodicObject[vertexGrid, periodicAxis, domain, interpolationOrder]]
+    ];
+  ];
   solverData = isothermalMeshSolverData[vertices, sampleCount];
   faces = solverData["Faces"];
+  If[faces === {}, Message[IsothermalMesh::regular]; Return[$Failed]];
   solverUV = CPLSCM[solverData["Vertices"], faces, solverData["PinIndices"], {{0., 0.}, {1., 1.}}];
   If[solverUV === $Failed || !MatrixQ[solverUV, isothermalMeshFiniteRealQ],
     Message[IsothermalMesh::uv];
     Return[$Failed]
   ];
   signedAreas = isothermalMeshSignedAreas[solverUV, faces];
-  nonzeroAreas = Select[signedAreas, Abs[#] > 100 $MachineEpsilon &];
   Which[
-    nonzeroAreas =!= {} && Min[nonzeroAreas] > 0.,
+    Min[signedAreas] > 0.,
       Null,
-    nonzeroAreas =!= {} && Max[nonzeroAreas] < 0.,
+    Max[signedAreas] < 0.,
       solverUV[[All, 1]] = -solverUV[[All, 1]],
     True,
       Message[IsothermalMesh::uv];
@@ -375,6 +500,8 @@ isothermalMeshMeshRuleList[object_isothermalMeshObject, densityValue_] :=
       Return[{Mesh -> $Failed}]
     ];
     levels = Which[
+      KeyExistsQ[object[[1]], "MeshPeriod"],
+        isothermalMeshPeriodicLevels[object[[1, "UV"]], densityValue],
       IntegerQ[densityValue],
         isothermalMeshEqualStepLevels[object[[1, "UV"]], densityValue],
       density === object[[1, "Density"]],
@@ -415,15 +542,19 @@ isothermalPlotRules[spec_, function_, firstRange_, secondRange_, coordinateMode_
 (* Inspect the effective Mesh value without evaluating ordinary plot options. *)
 isothermalHeldMeshSpecQ[held_] := Module[{spec = held},
   spec = Replace[spec, HoldComplete[value_Symbol] :> Replace[HoldComplete[value], OwnValues[value], {1}]];
+  spec = Replace[spec, HoldComplete[{method_Symbol, density_}] :>
+    Replace[Replace[HoldComplete[method], OwnValues[method], {1}],
+      HoldComplete[name_] :> HoldComplete[{name, density}]]];
   MatchQ[spec, HoldComplete["isothermal" | {"isothermal", _}]]
 ];
 
 SetAttributes[isothermalPlotDispatch, HoldAll];
-isothermalPlotDispatch[plot_Symbol, coordinateMode_, function_, firstRange_, secondRange_, spec_, options___] :=
-  Module[{meshSpec = spec, meshRules, remainingOptions},
+isothermalPlotDispatch[plot_Symbol, coordinateMode_, function_, firstRange_, secondRange_, options___] :=
+  Module[{optionRules = Flatten[{options}], meshSpec, meshRules, remainingOptions},
+    meshSpec = OptionValue[plot, optionRules, Mesh];
     meshRules = isothermalPlotRules[meshSpec, function, firstRange, secondRange, coordinateMode];
     If[meshRules === $Failed, Return[$Failed]];
-    remainingOptions = DeleteCases[Flatten[{options}], (Rule | RuleDelayed)[Mesh | MeshFunctions, _]];
+    remainingOptions = DeleteCases[optionRules, (Rule | RuleDelayed)[Mesh | MeshFunctions, _]];
     plot[function, firstRange, secondRange, Evaluate[Sequence @@ Join[remainingOptions, meshRules]]]
   ];
 
@@ -435,8 +566,7 @@ isothermalPlotInstall[plot_Symbol, coordinateMode_, functionPattern_] :=
       plot[function : functionPattern, firstRange : {_Symbol, _, _}, secondRange : {_Symbol, _, _},
         options : OptionsPattern[plot]] /;
           isothermalHeldMeshSpecQ[OptionValue[plot, Unevaluated[{options}], Mesh, HoldComplete]]
-    ] :> isothermalPlotDispatch[plot, coordinateMode, function, firstRange, secondRange,
-      OptionValue[plot, Unevaluated[{options}], Mesh], options];
+    ] :> isothermalPlotDispatch[plot, coordinateMode, function, firstRange, secondRange, options];
     AbortProtect[
       Unprotect[plot];
       (* The native catch-all must follow the special mesh rule. *)
